@@ -71,10 +71,10 @@ class GitHubService
         $this->executeCommands([
             "cd {$tempDir}",
             "git init",
-            "git config user.name 'ALICE Pro'",
+            "git config user.name 'ALICE'",
             "git config user.email 'noreply@alicepro.com'",
             "git add .",
-            "git commit -m 'Initial commit by ALICE Pro'",
+            "git commit -m 'Initial commit by ALICE'",
             "git branch -M main",
             "git remote add origin {$cloneUrl}",
             "git push -u origin main"
