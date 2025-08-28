@@ -58,3 +58,10 @@ Route::post('/webhooks/github/{projectId}', [WebhookController::class, 'handleGi
 // Infrastructure metrics
 Route::get('/projects/{id}/metrics', [MetricsController::class, 'getProjectMetrics']);
 Route::get('/projects/{id}/logs', [MetricsController::class, 'getProjectLogs']);
+
+
+// Enhanced AI routes
+Route::post('/ai/process-requirements', [EnhancedAiController::class, 'processRequirements']);
+Route::post('/ai/provide-clarification', [EnhancedAiController::class, 'provideClarification']);
+Route::post('/ai/generate-application', [EnhancedAiController::class, 'generateApplication']);
+Route::post('/ai/optimize-code', [EnhancedAiController::class, 'optimizeCode']);

@@ -184,3 +184,128 @@ class AdvancedAiService
         - Return valid JSON with complete code structure";
     }
 }
+
+
+namespace App\Services;
+
+use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Log;
+
+class AdvancedAIService
+{
+    protected $client;
+
+    public function __construct()
+    {
+        $this->client = new Client();
+    }
+
+    public function enhanceWithAdvancedAI($project, $userPreferences = [])
+    {
+        try {
+            $enhancedProject = $project;
+
+            // Add next-generation AI features
+            $enhancedProject = $this->addNextGenAI($enhancedProject);
+            
+            // Add intelligent automation
+            $enhancedProject = $this->addIntelligentAutomation($enhancedProject);
+            
+            // Add advanced voice AI
+            $enhancedProject = $this->addAdvancedVoiceAI($enhancedProject);
+            
+            // Add visual AI features
+            $enhancedProject = $this->addVisualAI($enhancedProject);
+            
+            // Add predictive analytics
+            $enhancedProject = $this->addPredictiveAnalytics($enhancedProject);
+            
+            // Add AI marketplace
+            $enhancedProject = $this->addAIMarketplace($enhancedProject);
+
+            return $enhancedProject;
+
+        } catch (\Exception $e) {
+            Log::error('Advanced AI enhancement error: ' . $e->getMessage());
+            return $project;
+        }
+    }
+
+    protected function addNextGenAI($project)
+    {
+        // Multi-modal AI integration
+        $project['generated_code']['services/multiModalAIService.js'] = $this->getMultiModalAIService();
+        $project['generated_code']['hooks/useContextAwareAI.js'] = $this->getContextAwareAIHook();
+        $project['generated_code']['services/learningService.js'] = $this->getLearningService();
+        $project['generated_code']['components/AI/PredictiveFeatures.jsx'] = $this->getPredictiveFeaturesComponent();
+        $project['generated_code']['services/bugDetectionService.js'] = $this->getBugDetectionService();
+        $project['generated_code']['services/refactoringService.js'] = $this->getRefactoringService();
+
+        return $project;
+    }
+
+    protected function addIntelligentAutomation($project)
+    {
+        // Automation features
+        $project['generated_code']['services/automatedTestingService.js'] = $this->getAutomatedTestingService();
+        $project['generated_code']['services/performanceAutoOptimizer.js'] = $this->getPerformanceAutoOptimizer();
+        $project['generated_code']['services/securityAutoPatcher.js'] = $this->getSecurityAutoPatcher();
+        $project['generated_code']['services/databaseOptimizerService.js'] = $this->getDatabaseOptimizerService();
+        $project['generated_code']['services/codeReviewService.js'] = $this->getCodeReviewService();
+        $project['generated_code']['services/deploymentOptimizerService.js'] = $this->getDeploymentOptimizerService();
+
+        return $project;
+    }
+
+    protected function addAdvancedVoiceAI($project)
+    {
+        // Advanced voice features
+        $project['generated_code']['services/conversationalAIService.js'] = $this->getConversationalAIService();
+        $project['generated_code']['services/emotionRecognitionService.js'] = $this->getEmotionRecognitionService();
+        $project['generated_code']['services/accentAdaptationService.js'] = $this->getAccentAdaptationService();
+        $project['generated_code']['services/voiceNavigationService.js'] = $this->getVoiceNavigationService();
+        $project['generated_code']['services/voiceDictationService.js'] = $this->getVoiceDictationService();
+
+        return $project;
+    }
+
+    protected function addVisualAI($project)
+    {
+        // Visual AI features
+        $project['generated_code']['services/designToCodeService.js'] = $this->getDesignToCodeService();
+        $project['generated_code']['services/screenshotToAppService.js'] = $this->getScreenshotToAppService();
+        $project['generated_code']['services/brandExtractionService.js'] = $this->getBrandExtractionService();
+        $project['generated_code']['services/assetGenerationService.js'] = $this->getAssetGenerationService();
+        $project['generated_code']['services/uiuxOptimizerService.js'] = $this->getUIUXOptimizerService();
+        $project['generated_code']['services/designSystemService.js'] = $this->getDesignSystemService();
+
+        return $project;
+    }
+
+    protected function addPredictiveAnalytics($project)
+    {
+        // Predictive analytics
+        $project['generated_code']['services/userBehaviorPredictor.js'] = $this->getUserBehaviorPredictor();
+        $project['generated_code']['services/performancePredictor.js'] = $this->getPerformancePredictor();
+        $project['generated_code']['services/scalingPredictor.js'] = $this->getScalingPredictor();
+        $project['generated_code']['services/securityThreatPredictor.js'] = $this->getSecurityThreatPredictor();
+        $project['generated_code']['services/marketTrendAnalyzer.js'] = $this->getMarketTrendAnalyzer();
+        $project['generated_code']['services/successProbabilityScorer.js'] = $this->getSuccessProbabilityScorer();
+
+        return $project;
+    }
+
+    protected function addAIMarketplace($project)
+    {
+        // AI marketplace
+        $project['generated_code']['components/AI/Marketplace.jsx'] = $this->getAIMarketplaceComponent();
+        $project['generated_code']['services/customAIIntegrationService.js'] = $this->getCustomAIIntegrationService();
+        $project['generated_code']['services/thirdPartyAIService.js'] = $this->getThirdPartyAIService();
+        $project['generated_code']['services/industryAIModelService.js'] = $this->getIndustryAIModelService();
+        $project['generated_code']['services/communityAIService.js'] = $this->getCommunityAIService();
+        $project['generated_code']['services/aiBenchmarkingService.js'] = $this->getAIBenchmarkingService();
+        $project['generated_code']['services/trainingDataService.js'] = $this->getTrainingDataService();
+
+        return $project;
+    }
+}
