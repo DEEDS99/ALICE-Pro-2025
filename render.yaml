@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: alice-pro
+    env: php
+    buildCommand: "./render-build.sh"
+    startCommand: "php artisan serve --host=0.0.0.0 --port=\${PORT}"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        fromDatabase:
+          name: app-key
+          property: key
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: alice-pro-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: alice-pro-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: alice-pro-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: alice-pro-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: alice-pro-db
+          property: password
+
+databases:
+  - name: alice-pro-db
+    databaseName: alice_pro
+    user: alice_user
+    plan: free
