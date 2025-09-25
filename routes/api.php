@@ -32,10 +32,34 @@ Route::get('/public/projects', [ProjectController::class, 'publicIndex']);
 Route::get('/public/projects/{id}', [ProjectController::class, 'publicShow']);
 
 
-// Voice processing routes
-Route::post('/voice/process', [VoiceController::class, 'processVoiceInput']);
-Route::post('/voice/command', [VoiceController::class, 'handleVoiceCommand']);
-Route::post('/voice/interrupt', [VoiceController::class, 'handleInterruption']);
+// MCP Server Management
+Route::prefix('mcp')->group(function () {
+    Route::get('/servers', [\App\Http\Controllers\MCPController::class, 'index']);
+    Route::get('/servers/{serverId}', [\App\Http\Controllers\MCPController::class, 'show']);
+    Route::get('/servers/{serverId}/test', [\App\Http\Controllers\MCPController::class, 'testConnection']);
+    
+    // Model operations
+    Route::get('/servers/{serverId}/models', [\App\Http\Controllers\MCPController::class, 'listModels']);
+    Route::get('/servers/{serverId}/models/{modelId}', [\App\Http\Controllers\MCPController::class, 'getModel']);
+    Route::post('/servers/{serverId}/models/{modelId}/complete', [\App\Http\Controllers\MCPController::class, 'complete']);
+});
+
+// AI Processing Routes
+Route::prefix('ai')->group(function () {
+    // Process any AI input
+    Route::post('/process', [\App\Http\Controllers\AIController::class, 'process']);
+    
+    // Get available AI models and capabilities
+    Route::get('/models', [\App\Http\Controllers\AIController::class, 'models']);
+    
+    // Test optimization service
+    Route::post('/test-optimization', [\App\Http\Controllers\AIController::class, 'testOptimization']);
+    
+    // Voice processing routes
+    Route::post('/voice/process', [VoiceController::class, 'processVoiceInput']);
+    Route::post('/voice/command', [VoiceController::class, 'handleVoiceCommand']);
+    Route::post('/voice/interrupt', [VoiceController::class, 'handleInterruption']);
+});
 
 // Deployment routes
 Route::post('/projects/{id}/deploy', [DeploymentController::class, 'deploy']);

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ALICE Pro - Test Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>ALICE Pro - Connection Test</h1>
+    
+    <div id="status" class="status">
+        Testing connection...
+    </div>
+
+    <h2>Server Information</h2>
+    <div id="server-info">
+        <p>Loading server information...</p>
+    </div>
+
+    <script>
+        // Test basic JavaScript execution
+        document.addEventListener('DOMContentLoaded', function() {
+            const statusEl = document.getElementById('status');
+            const serverInfoEl = document.getElementById('server-info');
+            
+            // Test JavaScript execution
+            statusEl.textContent = 'JavaScript is working!';
+            statusEl.className = 'status success';
+            
+            // Display server information
+            serverInfoEl.innerHTML = `
+                <p><strong>User Agent:</strong> ${navigator.userAgent}</p>
+                <p><strong>Screen Resolution:</strong> ${window.screen.width}x${window.screen.height}</p>
+                <p><strong>Current URL:</strong> ${window.location.href}</p>
+            `;
+            
+            // Test AJAX request to PHP
+            fetch('test.php')
+                .then(response => response.text())
+                .then(data => {
+                    const pre = document.createElement('pre');
+                    pre.textContent = data;
+                    serverInfoEl.appendChild(pre);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    const errorEl = document.createElement('div');
+                    errorEl.className = 'status error';
+                    errorEl.textContent = 'Error loading PHP test: ' + error.message;
+                    serverInfoEl.appendChild(errorEl);
+                });
+        });
+    </script>
+</body>
+</html>

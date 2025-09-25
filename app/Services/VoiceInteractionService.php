@@ -5,21 +5,40 @@ namespace App\Services;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class VoiceInteractionService
 {
     protected $client;
+    protected $supportedLanguages = [
+        'en' => 'English',
+        'es' => 'Spanish',
+        'fr' => 'French',
+        'de' => 'German',
+        'it' => 'Italian',
+        'pt' => 'Portuguese',
+        'ru' => 'Russian',
+        'zh' => 'Chinese',
+        'ja' => 'Japanese',
+        'ko' => 'Korean'
+    ];
 
     public function __construct()
     {
-        $this->client = new Client();
+        $this->client = new Client([
+            'timeout' => 30,
+            'verify' => false
+        ]);
     }
 
-    public function processVoiceInput($audioFile, $project = null)
+    /**
+     * Process voice input and return text transcription
+     */
+    public function processVoiceInput($audioFile, $language = 'en-US')
     {
         try {
             // Convert speech to text
-            $transcribedText = $this->speechToText($audioFile);
+            $transcribedText = $this->speechToText($audioFile, $language);
             
             // Process voice command
             $commandResult = $this->processVoiceCommand($transcribedText, $project);
