@@ -1,43 +1,32 @@
-services:
+﻿services:
   - type: web
     name: alice-pro
-    env: php
-    buildCommand: "./render-build.sh"
-    startCommand: "php artisan serve --host=0.0.0.0 --port=\${PORT}"
+    env: docker
+    plan: starter
+    autoDeploy: true
+    branch: main
+    repo: https://github.com/bpa211483298-collab/ALICE-PRO
+    dockerfilePath: Dockerfile
     envVars:
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
-        value: "false"
+        value: false
       - key: APP_KEY
-        fromDatabase:
-          name: app-key
-          property: key
+        sync: false
+      - key: APP_URL
+        value: https://alice-pro.onrender.com
       - key: DB_CONNECTION
-        value: pgsql
+        value: mysql
       - key: DB_HOST
-        fromDatabase:
-          name: alice-pro-db
-          property: host
+        value: your-db-host
       - key: DB_PORT
-        fromDatabase:
-          name: alice-pro-db
-          property: port
+        value: 3306
       - key: DB_DATABASE
-        fromDatabase:
-          name: alice-pro-db
-          property: database
+        value: your-db-name
       - key: DB_USERNAME
-        fromDatabase:
-          name: alice-pro-db
-          property: user
+        value: your-db-user
       - key: DB_PASSWORD
-        fromDatabase:
-          name: alice-pro-db
-          property: password
-
-databases:
-  - name: alice-pro-db
-    databaseName: alice_pro
-    user: alice_user
-    plan: free
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
